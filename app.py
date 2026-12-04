@@ -156,7 +156,7 @@ for tab, stat in zip(tabs, stat_blocks):
 st.divider()
 col1, col2 = st.columns([1, 2])
 with col1:
-    predict_btn = st.button("🔬 Predict", type="primary", use_container_width=True)
+    predict_btn = st.button("🔬 Predict", type="primary", width="stretch")
 with col2:
     st.caption(
         "The model is a Pipeline(StandardScaler + tuned SVM-RBF). "
@@ -208,7 +208,7 @@ if predict_btn:
         .reset_index(drop=True)
     )
     with st.expander("Top 10 features that pushed the prediction (z-scores vs dataset mean)"):
-        st.dataframe(z_df, use_container_width=True)
+        st.dataframe(z_df, width="stretch")
 
 st.divider()
 st.caption(
